@@ -26,7 +26,7 @@
 <h2>3. 外部に送信する情報と送信先</h2>
 <table>
 <tr><th>機能</th><th>送信する内容</th><th>送信先</th><th>送信する条件</th></tr>
-<tr><td>ウォレットの分析</td><td>入力した公開ウォレットアドレス、チェーン、日付範囲、取得件数の上限、デモモードの有無</td><td>当社の分析サーバー。分析サーバーは公開ブロックチェーンの取引データを取得するため、アドレスを Moralis(Moralis Web3 Technology AG)の API へ送ります</td><td>「分析」を押したときだけ。デモモードでは Moralis へは送りません。当社は分析のためにだけ使い、分析結果を保存しません</td></tr>
+<tr><td>ウォレットの分析</td><td>入力した公開ウォレットアドレス、チェーン、日付範囲、取得件数の上限、デモモードの有無。分析サーバーから取得元へは、公開ウォレットアドレス、対象チェーン、トークンのアドレスと時刻が渡ります</td><td>当社の分析サーバー。分析サーバーは、取引履歴を Helius(Solana)と Alchemy(EVM チェーン)から、過去の価格を DefiLlama から取得します</td><td>「分析」を押したときだけ。デモモードでは取得元へは送りません。当社は分析のためにだけ使い、分析結果を保存しません</td></tr>
 <tr><td>AIモード(オンラインAI)</td><td>分析結果の集計済み指標(勝率・実現損益・照合件数・データ信頼度など)、判定ラベルとその理由、警告メッセージ(最大5件)。ウォレットアドレスと個々の取引履歴は送りません</td><td>当社の中継サーバー(Cloudflare Workers)を経由して Google LLC の生成AI「Gemini」</td><td>プレミアムプランの利用中で、アプリ内の同意画面で「同意してAIに送る」を選んだ場合のみ。同意は設定画面の「外部AIへの送信の同意を取り消す」でいつでも取り消せます。同意しない場合は端末内の要約だけを表示します</td></tr>
 <tr><td>サブスクリプション</td><td>購入・復元の記録と、購入者を区別するための匿名のアプリ内ID</td><td>Apple(App Store)、Google(Google Play)、RevenueCat, Inc.(購入状態の確認)</td><td>プラン画面・AIモード・紹介枠の表示時、購入・復元の操作時</td></tr>
 <tr><td>当社アプリの紹介枠</td><td>本アプリの識別子、OSの種類、表示・タップした紹介先</td><td>当社の配信サーバー(ads.burningtribe.tokyo)</td><td>プレミアムプランを利用していないことが確認できたときに、紹介枠のある画面が表示されている間だけ。購読者、購読状態の確認前、アプリがバックグラウンドのときは通信しません</td></tr>
@@ -40,7 +40,7 @@
 <p>アプリ内の「問い合わせ」は、利用者の端末のメールアプリまたは LINE を開きます。送信するかどうかと内容は利用者が決めます。お送りいただいた内容は、お問い合わせへの回答と本アプリの改善にだけ使います。</p>
 
 <h2>6. 利用目的・第三者提供</h2>
-<p>取得した情報は、ウォレットの分析、AIモードの要約、サブスクリプションの提供、当社アプリの紹介枠の表示と表示回数の把握、お問い合わせへの回答のためにだけ使います。法令に基づく場合を除き、上記の送信先以外に提供しません。送信先での取り扱いは各社のプライバシーポリシーに従います(Moralis: https://moralis.com/privacy-policy/ 、Google: https://policies.google.com/privacy 、RevenueCat: https://www.revenuecat.com/privacy 、Cloudflare: https://www.cloudflare.com/privacypolicy/ )。</p>
+<p>取得した情報は、ウォレットの分析、AIモードの要約、サブスクリプションの提供、当社アプリの紹介枠の表示と表示回数の把握、お問い合わせへの回答のためにだけ使います。法令に基づく場合を除き、上記の送信先以外に提供しません。送信先での取り扱いは各社のプライバシーポリシーに従います(Helius: https://www.helius.dev/privacy-policy 、Alchemy: https://www.alchemy.com/policies/privacy-policy 、DefiLlama: https://defillama.com/privacy-policy 、Google: https://policies.google.com/privacy 、RevenueCat: https://www.revenuecat.com/privacy 、Cloudflare: https://www.cloudflare.com/privacypolicy/ )。</p>
 
 <h2>7. 分析結果について</h2>
 <p>分析結果は公開ブロックチェーン上の過去の取引から計算した統計で、将来の成績を保証するものではありません。本アプリは投資助言、売買の推奨、取引の模倣を勧めるものではありません。</p>
@@ -54,7 +54,7 @@
 <h2>10. お問い合わせ先</h2>
 <p>株式会社バーニングトライブ<br>メール: burningtribesuzu@gmail.com</p>
 
-<p>最終更新日: 2026年9月24日</p>
+<p>最終更新日: 2026年12月15日</p>
 </main>
 </body>
 </html>
