@@ -25,17 +25,20 @@
   <div class="container">
     <a class="back" href="../">← アプリ一覧</a>
     <h1>プライバシーポリシー</h1>
-    <p class="meta">行政書士 AI記述添削 &nbsp;|&nbsp; 最終更新日: 2026年7月25日</p>
+    <p class="meta">行政書士 AI記述添削 &nbsp;|&nbsp; 最終更新日: 2026年12月15日</p>
     <p>本ポリシーは、Google Play のデベロッパー名「Burning Tribe Inc.」で提供する「行政書士 記述式のAI添削」（本ページでの従来の表記「行政書士 AI記述添削」）に適用されます。Android package は <code>com.burningtribe.gyoseishograding</code> です。</p>
-    <h2>1. 収集する情報</h2>
-    <p>本アプリはメールアドレスによるアカウント登録・ログイン機能（Supabase Auth）を提供します。</p>
-    <p>記述式問題の回答テキストと採点履歴（キーワード判定・減点理由・改善例）はSupabase（Postgres）に保存されます。</p>
-    <p>採点処理のため、入力した回答テキストをCloudflare Worker経由でAI採点APIへ送信します。AI採点が利用できない場合は、端末内のローカル採点ロジックで代替します。</p>
+    <h2>1. 取り扱う情報</h2>
+    <p>本アプリは、ログインやアカウント登録なしで使えます。氏名・メールアドレスはお預かりしません。</p>
+    <p>解答の本文: 採点のため当社のサーバー（Cloudflare Workers）へ送ります。採点後、解答や採点結果を当社のサーバーに保存することはありません。</p>
+    <p>購入の確認: プレミアムのAI採点を使うとき、購入を確かめるために、iOS では App Store の取引ID、Android では RevenueCat の匿名の利用者IDを当社のサーバーへ送り、Apple の App Store Server API または RevenueCat に照会します。AI採点の1日あたりの回数を数えるため、この ID を復元できない形（ハッシュ値）に変えて、日付・回数と一緒に最長30日保存します。</p>
+    <p>利用状況: 画面の表示や購入手続きの段階を表す名前（例: 課金画面の表示）だけを、当社の集計サーバーへ送ります。解答の本文、個人を特定する情報、購入情報は含みません。</p>
     <h2>2. サブスクリプション情報</h2>
-    <p>iOS / AndroidアプリではRevenueCatを通じてサブスクリプションを提供します。購入状態の管理のため、購入履歴と端末識別子がRevenueCatに送信されます。Web版はStripeを通じた決済を利用します。RevenueCatのプライバシーポリシー: https://www.revenuecat.com/privacy</p>
-    <h2>3. 第三者サービス</h2>
-    <p>Supabase（認証・データベース）: アカウント情報・採点履歴の保存に利用 → https://supabase.com/privacy</p>
-    <p>Cloudflare Worker経由のAI採点API: 回答テキストは採点フィードバック生成のためにのみ送信されます。</p>
+    <p>iOS では App Store（StoreKit）で、Android では Google Play と RevenueCat を通じてサブスクリプションを提供します。購入状態の確認のため、上記1の情報を Apple / RevenueCat に照会します。Web版はStripeを通じた決済を利用します。RevenueCatのプライバシーポリシー: https://www.revenuecat.com/privacy</p>
+    <h2>3. 第三者サービス（AI採点の外部送信）</h2>
+    <p>プレミアムのAI採点では、最初に同意を確認したうえで、次の内容を当社のサーバー経由で Google LLC が提供する Gemini API へ送信します。</p>
+    <p>・入力した解答の本文<br>
+    ・その問題の問題文、模範解答、採点基準</p>
+    <p>氏名、メールアドレス、端末の識別子は送りません。同意しない場合、または同意を取り消した場合（設定画面から取り消せます）、AIへは何も送らず、キーワードと字数による簡易採点で表示します。無料でお使いの場合も、AIへは送りません。Google のプライバシーポリシー: https://policies.google.com/privacy</p>
     <p>Stripe（Web版決済）: https://stripe.com/jp/privacy</p>
     <h2>4. データの削除</h2>
     <p>アカウント削除・データ削除のご希望はお問い合わせ先までご連絡ください。</p>
